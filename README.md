@@ -15,7 +15,7 @@ Atividade avaliativa da disciplina **Desenvolvimento de software para dispositiv
 ## Telas
 
 ![Tela de busca](screenshots/search.png)
-![Tela de busca_resultado](screenshots/searchresult.png)
+![Tela de busca_resultado](screenshots/search_result.png)
 ![Tela de previsão](screenshots/result.png)
 
 ## APIs utilizadas
