@@ -2,7 +2,7 @@
 
 Aplicativo Flutter que permite buscar uma cidade e exibir a previsão do tempo, consumindo as APIs públicas do [Open-Meteo](https://open-meteo.com/).
 
-Trabalho da disciplina de desenvolvimento de aplicativos móveis (tema: **APIs Remotas**).
+Atividade avaliativa da disciplina **Desenvolvimento de software para dispositivos móveis II** (Aula 09: Consumindo APIs remotas em Flutter).
 
 ## Funcionalidades
 
@@ -10,7 +10,12 @@ Trabalho da disciplina de desenvolvimento de aplicativos móveis (tema: **APIs R
 - Clima atual: temperatura, umidade, vento, precipitação e chuva
 - Previsão das próximas 24 horas (temperatura, probabilidade e volume de chuva)
 - Previsão diária (temperatura máxima e mínima, chuva total e probabilidade máxima)
-- Tratamento de estados de carregamento, erro (com botão de tentar novamente) e lista vazia
+- Tratamento dos três estados da tela: carregando, erro (com botão "Tentar novamente") e dados, incluindo lista vazia
+
+## Telas
+
+![Tela de busca](screenshots/search.png)
+![Tela de previsão](screenshots/result.png)
 
 ## APIs utilizadas
 
@@ -19,25 +24,34 @@ Trabalho da disciplina de desenvolvimento de aplicativos móveis (tema: **APIs R
 | Geocoding | `https://geocoding-api.open-meteo.com/v1/search` |
 | Forecast | `https://api.open-meteo.com/v1/forecast` |
 
-Nenhuma das duas exige chave de API.
+Nenhuma das duas exige cadastro ou chave de API.
 
 ## Estrutura do projeto
+
+O código está organizado em camadas (model, service e screen):
 
 ```
 previsao_tempo/
 ├── lib/
-│   └── main.dart        # models, service (chamadas HTTP) e telas
+│   ├── main.dart                         # ponto de entrada e MaterialApp
+│   ├── models/
+│   │   ├── city.dart                     # City (resultado do geocoding)
+│   │   └── forecast.dart                 # Forecast, CurrentWeather, HourlyWeather, DailyWeather
+│   ├── services/
+│   │   └── weather_service.dart          # searchCities() e fetchForecast()
+│   └── screens/
+│       ├── busca_cidade_screen.dart      # busca e lista de cidades
+│       └── previsao_screen.dart          # previsão atual, horária e diária
+├── screenshots/
 ├── pubspec.yaml
 └── README.md
 ```
 
-O `main.dart` está organizado em seções:
-
-1. **Models:** `City`, `CurrentWeather`, `HourlyWeather`, `DailyWeather` e `Forecast`
-2. **Service:** `searchCities()` e `fetchForecast()`
-3. **App:** `MyApp`
-4. **Screens:** `BuscaCidadeScreen` e `PrevisaoScreen`
-5. **Widgets:** cartão do clima atual, lista horária e itens da previsão diária
+| Camada | Responsabilidade |
+| --- | --- |
+| Model | Classes com `fromJson`, que convertem o JSON em objetos Dart |
+| Service | Faz as requisições HTTP (com timeout e verificação do status) e converte a resposta |
+| Screen | Widgets e estados da tela (`FutureBuilder`); não conhece HTTP nem JSON |
 
 ## Como executar
 
@@ -50,6 +64,8 @@ flutter pub get
 flutter run
 ```
 
+A permissão `INTERNET` já está configurada em `android/app/src/main/AndroidManifest.xml`.
+
 ## Tecnologias
 
 - Flutter / Dart
@@ -61,4 +77,5 @@ flutter run
 Adryan Santos
 
 ## R.A
+
 007194
