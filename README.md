@@ -2,7 +2,7 @@
 
 Aplicativo Flutter que permite buscar uma cidade e exibir a previsão do tempo, consumindo as APIs públicas do [Open-Meteo](https://open-meteo.com/).
 
-Trabalho da disciplina de desenvolvimento mobile (tema: **APIs Remotas**).
+Trabalho da disciplina de desenvolvimento de aplicativos móveis (tema: **APIs Remotas**).
 
 ## Funcionalidades
 
@@ -58,4 +58,7 @@ flutter run
 
 ## Autor
 
-Adryan
+Adryan Santos
+
+## R.A
+007194
